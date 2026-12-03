@@ -1,0 +1,61 @@
+resources:
+  jobs:
+    pipeline_electrico:
+      name: pipeline-sistema-electrico
+      description: Ingesta (REData, OMIE, Open-Meteo) -> bronze -> silver -> puerta de calidad -> gold -> verificación
+      max_concurrent_runs: 1
+      parameters:
+        - name: modo
+          default: ${var.modo}
+        - name: fecha_inicio
+          default: ""
+        - name: fecha_fin
+          default: ""
+      email_notifications:
+        on_failure:
+          - ${var.email_alertas}
+      schedule:
+        quartz_cron_expression: "0 30 7 * * ?"
+        timezone_id: Europe/Madrid
+        pause_status: PAUSED          # se lanza a mano en la demo; activar para producción
+      tasks:
+        - task_key: ingesta_redata
+          notebook_task:
+            notebook_path: ../notebooks/01_ingesta_redata.py
+            base_parameters: {modo: "{{job.parameters.modo}}", fecha_inicio: "{{job.parameters.fecha_inicio}}", fecha_fin: "{{job.parameters.fecha_fin}}", run_id: "{{job.run_id}}"}
+          max_retries: 2
+          min_retry_interval_millis: 60000
+        - task_key: ingesta_omie
+          notebook_task:
+            notebook_path: ../notebooks/02_ingesta_omie.py
+            base_parameters: {modo: "{{job.parameters.modo}}", fecha_inicio: "{{job.parameters.fecha_inicio}}", fecha_fin: "{{job.parameters.fecha_fin}}", run_id: "{{job.run_id}}"}
+          max_retries: 2
+          min_retry_interval_millis: 60000
+        - task_key: ingesta_openmeteo
+          notebook_task:
+            notebook_path: ../notebooks/03_ingesta_openmeteo.py
+            base_parameters: {modo: "{{job.parameters.modo}}", fecha_inicio: "{{job.parameters.fecha_inicio}}", fecha_fin: "{{job.parameters.fecha_fin}}", run_id: "{{job.run_id}}"}
+          max_retries: 2
+          min_retry_interval_millis: 60000
+        - task_key: bronze
+          depends_on: [{task_key: ingesta_redata}, {task_key: ingesta_omie}, {task_key: ingesta_openmeteo}]
+          notebook_task:
+            notebook_path: ../notebooks/04_bronze_autoloader.py
+        - task_key: silver
+          depends_on: [{task_key: bronze}]
+          notebook_task:
+            notebook_path: ../notebooks/05_silver_merge.py
+            base_parameters: {run_id: "{{job.run_id}}"}
+        - task_key: puerta_calidad
+          depends_on: [{task_key: silver}]
+          notebook_task:
+            notebook_path: ../notebooks/06_puerta_calidad.py
+            base_parameters: {run_id: "{{job.run_id}}"}
+        - task_key: gold
+          depends_on: [{task_key: puerta_calidad}]
+          notebook_task:
+            notebook_path: ../notebooks/07_gold_marts.sql
+        - task_key: verificacion
+          depends_on: [{task_key: gold}]
+          notebook_task:
+            notebook_path: ../notebooks/08_verificacion.py

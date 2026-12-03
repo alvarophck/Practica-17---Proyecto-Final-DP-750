@@ -1,0 +1,21 @@
+# Databricks Asset Bundle: despliega el job del pipeline desde el repositorio.
+# Uso:  databricks bundle validate   ->   databricks bundle deploy -t dev   ->   databricks bundle run pipeline_electrico -t dev
+# (sin secretos: la autenticación la gestiona el CLI con `databricks auth login`)
+bundle:
+  name: dp750-sistema-electrico
+
+variables:
+  email_alertas:
+    description: Correo que recibe los avisos de fallo (pon el tuyo al desplegar, no lo subas al repo)
+    default: "cambia-este-correo@example.com"
+  modo:
+    description: inicial (histórico completo) o incremental (últimos días)
+    default: incremental
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true

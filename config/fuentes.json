@@ -1,0 +1,110 @@
+{
+  "proyecto": "Observatorio del sistema electrico espanol",
+  "catalogo": "energia_es",
+  "volumen_landing": "/Volumes/energia_es/landing/raw",
+  "volumen_checkpoints": "/Volumes/energia_es/landing/checkpoints",
+
+  "historico": {
+    "inicio": "2022-01-01",
+    "fin_carga_inicial": "2026-09-30",
+    "solape_dias": 7
+  },
+
+  "http": {
+    "intentos": 6,
+    "pausa_base_s": 3.0,
+    "pausa_entre_peticiones_s": {"redata": 1.0, "omie": 0.3, "openmeteo": 0.5}
+  },
+
+  "redata": {
+    "base_url": "https://apidatos.ree.es/es/datos",
+    "widgets": [
+      {"id": "generacion", "categoria": "generacion", "widget": "estructura-generacion", "time_trunc": "day", "max_dias": 366, "verificado": true},
+      {"id": "demanda", "categoria": "demanda", "widget": "evolucion", "time_trunc": "day", "max_dias": 366, "verificado": true},
+      {"id": "balance", "categoria": "balance", "widget": "balance-electrico", "time_trunc": "day", "max_dias": 366, "verificado": true},
+      {"id": "intercambios_francia", "categoria": "intercambios", "widget": "francia-frontera", "time_trunc": "day", "max_dias": 366, "verificado": true},
+      {"id": "intercambios_portugal", "categoria": "intercambios", "widget": "portugal-frontera", "time_trunc": "day", "max_dias": 366, "verificado": false},
+      {"id": "intercambios_marruecos", "categoria": "intercambios", "widget": "marruecos-frontera", "time_trunc": "day", "max_dias": 366, "verificado": false},
+      {"id": "intercambios_andorra", "categoria": "intercambios", "widget": "andorra-frontera", "time_trunc": "day", "max_dias": 366, "verificado": false},
+      {"id": "precios", "categoria": "mercados", "widget": "precios-mercados-tiempo-real", "time_trunc": "hour", "max_dias": 30, "verificado": true}
+    ]
+  },
+
+  "omie": {
+    "fichero": "marginalpdbc"
+  },
+
+  "openmeteo": {
+    "max_dias": 366,
+    "retraso_dias": 6,
+    "variables": [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "precipitation",
+      "cloud_cover",
+      "wind_speed_10m",
+      "wind_speed_100m",
+      "shortwave_radiation",
+      "direct_radiation"
+    ],
+    "puntos": [
+      {"id": "a_coruna", "nombre": "A Coruña", "lat": 43.3623, "lon": -8.4115, "sistema": "peninsular"},
+      {"id": "alava", "nombre": "Álava", "lat": 42.8467, "lon": -2.6716, "sistema": "peninsular"},
+      {"id": "albacete", "nombre": "Albacete", "lat": 38.9943, "lon": -1.8585, "sistema": "peninsular"},
+      {"id": "alicante", "nombre": "Alicante", "lat": 38.3452, "lon": -0.4810, "sistema": "peninsular"},
+      {"id": "almeria", "nombre": "Almería", "lat": 36.8340, "lon": -2.4637, "sistema": "peninsular"},
+      {"id": "asturias", "nombre": "Asturias", "lat": 43.3614, "lon": -5.8593, "sistema": "peninsular"},
+      {"id": "avila", "nombre": "Ávila", "lat": 40.6564, "lon": -4.6818, "sistema": "peninsular"},
+      {"id": "badajoz", "nombre": "Badajoz", "lat": 38.8794, "lon": -6.9707, "sistema": "peninsular"},
+      {"id": "baleares", "nombre": "Baleares", "lat": 39.5696, "lon": 2.6502, "sistema": "baleares"},
+      {"id": "barcelona", "nombre": "Barcelona", "lat": 41.3874, "lon": 2.1686, "sistema": "peninsular"},
+      {"id": "burgos", "nombre": "Burgos", "lat": 42.3439, "lon": -3.6969, "sistema": "peninsular"},
+      {"id": "caceres", "nombre": "Cáceres", "lat": 39.4753, "lon": -6.3724, "sistema": "peninsular"},
+      {"id": "cadiz", "nombre": "Cádiz", "lat": 36.5271, "lon": -6.2886, "sistema": "peninsular"},
+      {"id": "cantabria", "nombre": "Cantabria", "lat": 43.4623, "lon": -3.8100, "sistema": "peninsular"},
+      {"id": "castellon", "nombre": "Castellón", "lat": 39.9864, "lon": -0.0513, "sistema": "peninsular"},
+      {"id": "ciudad_real", "nombre": "Ciudad Real", "lat": 38.9863, "lon": -3.9291, "sistema": "peninsular"},
+      {"id": "cordoba", "nombre": "Córdoba", "lat": 37.8882, "lon": -4.7794, "sistema": "peninsular"},
+      {"id": "cuenca", "nombre": "Cuenca", "lat": 40.0704, "lon": -2.1374, "sistema": "peninsular"},
+      {"id": "girona", "nombre": "Girona", "lat": 41.9794, "lon": 2.8214, "sistema": "peninsular"},
+      {"id": "granada", "nombre": "Granada", "lat": 37.1773, "lon": -3.5986, "sistema": "peninsular"},
+      {"id": "guadalajara", "nombre": "Guadalajara", "lat": 40.6337, "lon": -3.1669, "sistema": "peninsular"},
+      {"id": "gipuzkoa", "nombre": "Gipuzkoa", "lat": 43.3183, "lon": -1.9812, "sistema": "peninsular"},
+      {"id": "huelva", "nombre": "Huelva", "lat": 37.2614, "lon": -6.9447, "sistema": "peninsular"},
+      {"id": "huesca", "nombre": "Huesca", "lat": 42.1401, "lon": -0.4089, "sistema": "peninsular"},
+      {"id": "jaen", "nombre": "Jaén", "lat": 37.7796, "lon": -3.7849, "sistema": "peninsular"},
+      {"id": "la_rioja", "nombre": "La Rioja", "lat": 42.4627, "lon": -2.4449, "sistema": "peninsular"},
+      {"id": "las_palmas", "nombre": "Las Palmas", "lat": 28.1235, "lon": -15.4363, "sistema": "canarias"},
+      {"id": "leon", "nombre": "León", "lat": 42.5987, "lon": -5.5671, "sistema": "peninsular"},
+      {"id": "lleida", "nombre": "Lleida", "lat": 41.6176, "lon": 0.6200, "sistema": "peninsular"},
+      {"id": "lugo", "nombre": "Lugo", "lat": 43.0097, "lon": -7.5568, "sistema": "peninsular"},
+      {"id": "madrid", "nombre": "Madrid", "lat": 40.4168, "lon": -3.7038, "sistema": "peninsular"},
+      {"id": "malaga", "nombre": "Málaga", "lat": 36.7213, "lon": -4.4214, "sistema": "peninsular"},
+      {"id": "murcia", "nombre": "Murcia", "lat": 37.9922, "lon": -1.1307, "sistema": "peninsular"},
+      {"id": "navarra", "nombre": "Navarra", "lat": 42.8125, "lon": -1.6458, "sistema": "peninsular"},
+      {"id": "ourense", "nombre": "Ourense", "lat": 42.3358, "lon": -7.8639, "sistema": "peninsular"},
+      {"id": "palencia", "nombre": "Palencia", "lat": 42.0096, "lon": -4.5288, "sistema": "peninsular"},
+      {"id": "pontevedra", "nombre": "Pontevedra", "lat": 42.4310, "lon": -8.6444, "sistema": "peninsular"},
+      {"id": "salamanca", "nombre": "Salamanca", "lat": 40.9701, "lon": -5.6635, "sistema": "peninsular"},
+      {"id": "santa_cruz_tenerife", "nombre": "Santa Cruz de Tenerife", "lat": 28.4636, "lon": -16.2518, "sistema": "canarias"},
+      {"id": "segovia", "nombre": "Segovia", "lat": 40.9429, "lon": -4.1088, "sistema": "peninsular"},
+      {"id": "sevilla", "nombre": "Sevilla", "lat": 37.3891, "lon": -5.9845, "sistema": "peninsular"},
+      {"id": "soria", "nombre": "Soria", "lat": 41.7636, "lon": -2.4649, "sistema": "peninsular"},
+      {"id": "tarragona", "nombre": "Tarragona", "lat": 41.1189, "lon": 1.2445, "sistema": "peninsular"},
+      {"id": "teruel", "nombre": "Teruel", "lat": 40.3456, "lon": -1.1065, "sistema": "peninsular"},
+      {"id": "toledo", "nombre": "Toledo", "lat": 39.8628, "lon": -4.0273, "sistema": "peninsular"},
+      {"id": "valencia", "nombre": "Valencia", "lat": 39.4699, "lon": -0.3763, "sistema": "peninsular"},
+      {"id": "valladolid", "nombre": "Valladolid", "lat": 41.6523, "lon": -4.7245, "sistema": "peninsular"},
+      {"id": "bizkaia", "nombre": "Bizkaia", "lat": 43.2630, "lon": -2.9350, "sistema": "peninsular"},
+      {"id": "zamora", "nombre": "Zamora", "lat": 41.5035, "lon": -5.7440, "sistema": "peninsular"},
+      {"id": "zaragoza", "nombre": "Zaragoza", "lat": 41.6488, "lon": -0.8891, "sistema": "peninsular"},
+      {"id": "ceuta", "nombre": "Ceuta", "lat": 35.8894, "lon": -5.3213, "sistema": "ceuta"},
+      {"id": "melilla", "nombre": "Melilla", "lat": 35.2923, "lon": -2.9381, "sistema": "melilla"}
+    ]
+  },
+
+  "calidad": {
+    "umbral_rechazo_pct": 5.0,
+    "tolerancia_coherencia_pct": 0.5
+  }
+}
